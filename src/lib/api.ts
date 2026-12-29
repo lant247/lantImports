@@ -1,4 +1,5 @@
-const api_url = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5000";
+const configured_api_url = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5000";
+const api_url = configured_api_url.replace(/\/api\/?$/, "");
 let active_requests = 0;
 let refresh_promise: Promise<boolean> | null = null;
 
